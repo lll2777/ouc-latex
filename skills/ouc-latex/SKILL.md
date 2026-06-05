@@ -38,6 +38,20 @@ pandoc -f docx -t markdown --wrap=none --extract-media='drafts/sample1/media_sou
 - Ensure every `\upcite{key}` has a matching `\bibitem{key}` or `.bib` entry, and every reference intended for use is cited.
 - Inspect the PDF with PyMuPDF or a similar tool when available: page count, key extracted text, blank pages, and image object count.
 
+## Formatting Rules
+
+- Preserve the OUC template's global font size, line spacing, and character spacing unless the user explicitly asks for a change or the school specification requires it.
+- Formula lead-in text usually ends with a colon, for example `如下：`.
+- If a displayed formula completes the sentence, put a period at the end of the formula.
+- If a displayed formula continues into the following explanation, put a comma at the end of the formula and start the following explanation with `\noindent` so it is not treated as a new indented paragraph.
+- Use italic lowercase variables for scalar quantities when appropriate, and bold or vector notation for vectors. Preserve discipline-specific notation when the draft or school specification clearly requires it.
+
+## Repository Privacy
+
+- Do not upload student thesis content unless the user explicitly requests it.
+- Keep `drafts/`, `projects/`, generated PDFs, generated ZIP files, and extracted media local-only when publishing the reusable template/skill repository.
+- Keep public README and project notes generic: avoid student names, student IDs, thesis titles, and long draft excerpts.
+
 ## Detailed Reference
 
 Read `references/ouc-thesis-workflow.md` when doing implementation, debugging LaTeX failures, converting legacy encodings, or needing exact PowerShell/Python snippets.

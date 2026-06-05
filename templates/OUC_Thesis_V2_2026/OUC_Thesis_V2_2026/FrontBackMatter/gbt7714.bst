@@ -107,7 +107,7 @@ FUNCTION {init.state.consts}
 
 FUNCTION {bbl.anonymous}
 { entry.lang lang.zh =
-    { "ØıÃû" }
+    { "ä½šå" }
     { "Anon" }
   if$
 }
@@ -121,11 +121,11 @@ FUNCTION {bbl.space}
 
 FUNCTION {bbl.et.al}
 { entry.lang lang.zh =
-    { "µÈ" }
+    { "ç­‰" }
     { entry.lang lang.ja =
-        { "Ëû" }
+        { "ä»–" }
         { entry.lang lang.ru =
-            { "§Ú§Õ§â" }
+            { "Ğ¸Ğ´Ñ€" }
             { "et~al." }
           if$
         }
@@ -145,21 +145,21 @@ FUNCTION {bbl.slash} { "//\allowbreak " }
 
 FUNCTION {bbl.sine.loco}
 { entry.lang lang.zh =
-    { "[³ö°æµØ²»Ïê]" }
+    { "[å‡ºç‰ˆåœ°ä¸è¯¦]" }
     { "[S.l.]" }
   if$
 }
 
 FUNCTION {bbl.sine.nomine}
 { entry.lang lang.zh =
-    { "[³ö°æÕß²»Ïê]" }
+    { "[å‡ºç‰ˆè€…ä¸è¯¦]" }
     { "[s.n.]" }
   if$
 }
 
 FUNCTION {bbl.sine.loco.sine.nomine}
 { entry.lang lang.zh =
-    { "[³ö°æµØ²»Ïê: ³ö°æÕß²»Ïê]" }
+    { "[å‡ºç‰ˆåœ°ä¸è¯¦: å‡ºç‰ˆè€…ä¸è¯¦]" }
     { "[S.l.: s.n.]" }
   if$
 }
@@ -526,8 +526,8 @@ FUNCTION {format.translators}
     { translator format.names
       entry.lang lang.zh =
         { translator num.names$ #3 >
-            { "Òë" * }
-            { ", Òë" * }
+            { "è¯‘" * }
+            { ", è¯‘" * }
           if$
         }
         'skip$
@@ -740,7 +740,7 @@ FUNCTION {format.volume}
 { volume empty$ not
     { volume is.number
         { entry.lang lang.zh =
-            { "µÚ " volume * " ¾í" * }
+            { "ç¬¬ " volume * " å·" * }
             { "volume" volume tie.or.space.connect }
           if$
         }
@@ -755,7 +755,7 @@ FUNCTION {format.number}
 { number empty$ not
     { number is.number
         { entry.lang lang.zh =
-            { "µÚ " number * " ²á" * }
+            { "ç¬¬ " number * " å†Œ" * }
             { "number" number tie.or.space.connect }
           if$
         }
@@ -921,7 +921,7 @@ FUNCTION {format.edition}
     { "" }
     { edition is.number
         { entry.lang lang.zh =
-            { edition " °æ" * }
+            { edition " ç‰ˆ" * }
             { edition num.to.ordinal " ed." * }
           if$
         }

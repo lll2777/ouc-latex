@@ -1,9 +1,9 @@
 %*******************************************************
-% ĞÂÔöÉèÖÃÇëĞ´ÔÚÕâÀï
+% æ–°å¢è®¾ç½®è¯·å†™åœ¨è¿™é‡Œ
 %*******************************************************
 
 %========================================================
-% Ô¤¶¨ÒåÒ»Ğ©±äÁ¿£¬·½±ã¹«Ê½ÊäÈë
+% é¢„å®šä¹‰ä¸€äº›å˜é‡ï¼Œæ–¹ä¾¿å…¬å¼è¾“å…¥
 %========================================================
 \newcommand{\gm}{\gamma}
 \newcommand{\bA}{\mathbf{A}}
@@ -143,3 +143,13 @@
 %\usepackage{algorithm,algorithmic}
 % ===============================================
 % Define Page Style
+
+% XeLaTeX CJK font families used by the template commands.
+\setCJKfamilyfont{song}{SimSun}
+\setCJKfamilyfont{hei}{SimHei}
+\setCJKfamilyfont{kai}{KaiTi}
+\setlength{\headheight}{16pt}
+
+% Give Roman page numbers in TOC enough room.
+\cftsetpnumwidth{2em}
+\titlecontents{section}[2em]{\muluzhangset}{\contentslabel{1.5em}}{\muluzhangset \hspace*{-1.5em}}{\muluzhangset~\titlerule*[0.8pc]{$.$}~~\mulujieset\makebox[2em][r]{\contentspage}}%

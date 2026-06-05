@@ -16,6 +16,8 @@ Typical files in this repository layout:
 
 Use `rg --files` first. Avoid editing the original template until the user asks; use a working copy such as `projects/sample1`.
 
+When publishing the reusable repository, keep thesis work local. Do not stage `drafts/`, `projects/`, generated PDFs/ZIPs, extracted media, student names, student IDs, thesis titles, or long draft excerpts.
+
 ## Toolchain
 
 Check:
@@ -153,6 +155,17 @@ Use `\upcite{1}` or `\upcite{1,2}` in正文. Verify:
 rg -n "\\(up)?cite\\{|\\bibitem\\{" projects/sample1 -g "*.tex"
 Select-String -LiteralPath projects\sample1\output\OUC_Thesis_CN.log -Pattern "Citation .* undefined|undefined references"
 ```
+
+## Formula Punctuation and Notation
+
+Treat displayed formulas as part of the surrounding sentence:
+
+- Lead into formulas with a colon when appropriate, for example `如下：`.
+- End the displayed formula with a period if it completes the sentence.
+- End the displayed formula with a comma if the following text continues the same sentence, such as `式中...` or `该模型表明...`.
+- Use `\noindent` before continuing explanatory text when it should not begin a new indented paragraph.
+- Preserve the template's global font size, line spacing, and character spacing unless the user explicitly asks or the school specification requires a change.
+- Use italic lowercase variables for scalar quantities when appropriate, and bold/vector notation for vectors unless discipline-specific notation says otherwise.
 
 ## PDF Verification
 

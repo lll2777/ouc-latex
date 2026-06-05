@@ -1,6 +1,6 @@
-# OUC LaTeX Thesis Project
+# OUC LaTeX Thesis Template
 
-中国海洋大学硕士论文 LaTeX 模板排版项目。仓库包含原始模板、未排版样稿、中间提取结果、已排版并可编译的论文工作区，以及本项目沉淀出的 `ouc-latex` Codex skill。
+中国海洋大学硕士论文 LaTeX 模板维护项目。仓库保存可复用模板、编译说明、格式化经验和 `ouc-latex` Codex skill；学生论文原稿、排版工作区和生成产物只保存在本地，不上传 GitHub。
 
 ## Directory
 
@@ -9,73 +9,73 @@
 ├── AGENTS.md
 ├── README.md
 ├── templates/
-│   └── OUC_Thesis_V2_2026/          # 原始 OUC 模板，只读参考
-├── drafts/
-│   └── sample1/
-│       ├── source.docx              # 未排版 Word 样稿
-│       ├── source.pdf               # 未排版 PDF 样稿
-│       ├── extracted.md             # Pandoc 提取 Markdown
-│       ├── pandoc.tex               # Pandoc 中间 LaTeX
-│       └── media_source/            # Word 原始提取图片
-├── projects/
-│   └── sample1/
-│       ├── OUC_Thesis_CN.tex        # 当前论文主文件
-│       ├── Chapters/
-│       ├── FrontBackMatter/
-│       ├── Packages/
-│       ├── Settings/
-│       ├── Graphics/
-│       ├── docx_media/              # 当前论文使用的样稿图片
-│       └── output/
-│           └── OUC_Thesis_CN.pdf    # 当前编译产物
+│   └── OUC_Thesis_V2_2026/          # OUC 硕士论文模板
 └── skills/
     └── ouc-latex/                   # 本项目沉淀的 Codex skill
 ```
 
+本地使用时可以额外建立以下目录，但它们已被 `.gitignore` 忽略：
+
+```text
+drafts/<sample>/                     # 原始 DOCX/PDF、Pandoc 提取内容、图片
+projects/<sample>/                   # 由模板复制出的论文排版工作区
+projects/<sample>/output/            # 编译 PDF、提交 ZIP 等产物
+```
+
 ## Compile
 
-本项目使用 XeLaTeX 编译中文论文。当前环境中 MiKTeX 安装在：
+本项目推荐使用 XeLaTeX 编译中文论文。当前工作环境中 MiKTeX 安装在：
 
 ```powershell
 D:\MiKTeX\miktex\bin\x64
 ```
 
-从论文工作区编译，并将产物写入 `output/`：
+从本地论文工作区编译，并将产物写入 `output/`：
 
 ```powershell
 $env:Path='D:\MiKTeX\miktex\bin\x64;' + $env:Path
-Set-Location 'D:\codex_project\latex模板\projects\sample1'
+Set-Location 'D:\codex_project\latex模板\projects\<sample>'
 New-Item -ItemType Directory -Force output | Out-Null
 xelatex -interaction=nonstopmode -halt-on-error -output-directory=output OUC_Thesis_CN.tex
 xelatex -interaction=nonstopmode -halt-on-error -output-directory=output OUC_Thesis_CN.tex
 ```
 
-运行 XeLaTeX 至少两次，以生成稳定的目录、图表清单、交叉引用和书签。编译后的 PDF 位于：
+运行 XeLaTeX 至少两次，以生成稳定的目录、图表清单、交叉引用和书签。使用 `.bib` 参考文献时，在两轮 XeLaTeX 之间运行 BibTeX。
 
-```text
-projects/sample1/output/OUC_Thesis_CN.pdf
-```
+## Template Notes
 
-## Current Status
+- 模板使用 `\section` 作为章，`\subsection` 作为节，`\subsubsection` 作为小节。
+- 图表标题使用模板命令 `\captions{...}`。
+- 附录条目使用 `\appendixsection{...}`。
+- 模板已调整为连续电子阅读模式，避免双面打印逻辑插入大量空白页。
+- 已做 XeLaTeX 兼容修复，包括 UTF-8、`hyperref`、旧 `ccmap/cmap` 等问题。
+- 不建议修改模板全局字号、行距、字距，除非学校规范或用户明确要求。
 
-- 已按硕士论文修正页眉和研究成果标题。
-- 已改为连续阅读模式，避免双面打印模板自动插入大量空白页。
-- 已加入正文上标引用 `\upcite{}`，并与参考文献条目对应。
-- 已将 Word 样稿中的 5 张图片排入正文。
-- 当前 PDF 重新编译后为 42 页。
+## Formula Punctuation
+
+公式标点按中文论文语义处理：
+
+- 公式前引导句通常写作 `如下：`。
+- 公式作为一句话结束时，公式末尾用句号。
+- 公式后面继续接“式中……”或“该模型表明……”时，公式末尾用逗号。
+- 后续解释如果不是新段落，使用 `\noindent`，避免自动空两格。
 
 ## Skill
 
-`skills/ouc-latex/` 是本次工作沉淀出的 Codex skill，可用于之后继续处理中国海洋大学硕士论文模板排版任务。个人环境中的可用 skill 仍位于：
+`skills/ouc-latex/` 是本次工作沉淀出的 Codex skill，可用于之后继续处理中国海洋大学硕士论文模板排版任务。个人环境中的可用 skill 位于：
 
 ```text
 C:\Users\l\.codex\skills\ouc-latex
 ```
 
-仓库内副本用于版本管理和迁移；如后续修改 skill，建议同步更新个人 skill 目录和本仓库副本。
+如后续修改 skill，建议同步更新个人 skill 目录和本仓库副本。
 
-## Notes
+## Privacy
 
-原始模板保存在 `templates/` 下作为参考。后续论文内容编辑建议优先在 `projects/sample1/` 工作区进行。
+不要提交以下内容：
 
-如果修改章节、引用、目录或图表，请至少重新运行两次 XeLaTeX。
+- 论文原始 DOCX/PDF
+- Pandoc 提取出的正文、图片和中间文件
+- `projects/<sample>/` 下的论文正文工作区
+- 编译生成的 PDF、ZIP、日志和临时文件
+- 学生姓名、学号、论文题目或论文正文摘录

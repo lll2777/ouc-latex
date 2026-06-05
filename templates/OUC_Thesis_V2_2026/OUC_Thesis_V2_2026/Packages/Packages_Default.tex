@@ -1,70 +1,70 @@
 %*******************************************************
-% Ä£°åÔ­Ê¼ºê°ü£¬Çë²»ÒªĞŞ¸Ä´ËÎÄ¼ş£¬
-% ĞÂºê°ü¿ÉÔÚ Packages_Custom ÎÄ¼şÖĞÌí¼Ó
+% æ¨¡æ¿åŸå§‹å®åŒ…ï¼Œè¯·ä¸è¦ä¿®æ”¹æ­¤æ–‡ä»¶ï¼Œ
+% æ–°å®åŒ…å¯åœ¨ Packages_Custom æ–‡ä»¶ä¸­æ·»åŠ 
 %*******************************************************
 %\usepackage[utf8]{inputenc}
 %\usepackage{xCJK2uni}
-\usepackage{ragged2e}       % ÖĞÓ¢ÎÄ¶Ï´Êºê°ü£¬Ê¹ÅÅ°æ¸üÕûÆë
-\usepackage{ccmap}          % Ê¹PDFÎÄ¼şÖĞÎÄ×Ö¸´ÖÆºó²»ÂÒÂë£¬ÄÜ¹»±»²éÖØ¼ì²âÏµÍ³Ê¶±ğ
-\usepackage{fancyhdr}       % ÉèÖÃÒ³Ã¼Ò³½Å
-\usepackage{rotating}       % ×ÖÌå¡¢Í¼±íµÈĞı×ªºê°ü
-\usepackage{enumerate}      % ÁĞ±í±àºÅºê°ü
+\usepackage{ragged2e}       % ä¸­è‹±æ–‡æ–­è¯å®åŒ…ï¼Œä½¿æ’ç‰ˆæ›´æ•´é½
+%\usepackage{ccmap}          % Disabled for XeLaTeX; Unicode fonts handle PDF text extraction.
+\usepackage{fancyhdr}       % è®¾ç½®é¡µçœ‰é¡µè„š
+\usepackage{rotating}       % å­—ä½“ã€å›¾è¡¨ç­‰æ—‹è½¬å®åŒ…
+\usepackage{enumerate}      % åˆ—è¡¨ç¼–å·å®åŒ…
 %\usepackage{enumitem}
-\usepackage{xifthen}        % ÅĞ¶ÏÓï¾äºê°ü£¬ÓÃÓÚÉèÖÃÒıÓÃ
-%\usepackage[page,title,titletoc,header]{appendix} % ¶¨ÖÆ¸½Â¼ÑùÊ½ºê°ü
-\usepackage{multirow}       % Ê¹ÓÃ¶àĞĞºê°ü
-\usepackage{multicol}       % Ê¹ÓÃ¶àÀ¸ºê°ü
-\usepackage{chngpage}       % Ò³ÃæÉèÖÃºê°ü
-\usepackage{array}          % ÊıÑ§Êı×éºê°ü£¬±à¼­±í¸ñÊ±Ò²»áÓÃµ½
-\usepackage{mathdots}       % ÊıÑ§µã·ûºÅºê°ü
-\usepackage{amssymb}        % AMSÊıÑ§·ûºÅºê°ü
-\usepackage{amsmath,bm}     % ¶àĞĞ¹«Ê½»·¾³
-\usepackage{amsthm}         % ¶¨Àí»·¾³
-\usepackage{graphicx}       % ²åÍ¼ºê°ü
-\usepackage{listings}       % ³ÌĞò´úÂëÁĞ±íºê°ü£¬ÈçMATLAB¡¢FORTRAN¡¢CÓïÑÔµÈ
-\usepackage{framed}         % ÎÄ×ÖÌí¼Ó±ß¿òºê°ü£¬×öÎª´úÂëµÄ±³¾°Ê¹ÓÃ
-\usepackage{wallpaper}      % Ìí¼Ó±³¾°Í¼Æ¬ºÍË®Ó¡µÄºê°ü
-\usepackage{slashbox}       % »æÖÆ±í¸ñĞ±Ïßºê°ü
-\usepackage{xcolor}         % ÑÕÉ«´¦ÀíÏà¹ØµÄºê°ü
-\usepackage{color}          % Ô¤¶¨ÒåÑÕÉ«ºê°ü
-\usepackage{float}          % Í¼±í¡¢Ëã·¨¸¡¶¯ÏÔÊ¾ºê°ü
-\usepackage{titlesec}       % ÕÂ½Ú±êÌâ¶¨ÖÆºê°ü
-\usepackage{titletoc}       % ¶¨ÖÆÄ¿Â¼ÑùÊ½ºê°ü
-\usepackage[titles]{tocloft}% ×Ô¶¨Òå±êÌâÄ¿Â¼¡¢Í¼ĞÎÄ¿Â¼ºÍ±í¸ñÄ¿Â¼µÄÊ½Ñù
-\usepackage{Packages/bibspacing}     % ÉèÖÃ²Î¿¼ÎÄÏ×¼ä¾à
-\usepackage{ifthen}         % µ¼Èëifthenelse
+\usepackage{xifthen}        % åˆ¤æ–­è¯­å¥å®åŒ…ï¼Œç”¨äºè®¾ç½®å¼•ç”¨
+%\usepackage[page,title,titletoc,header]{appendix} % å®šåˆ¶é™„å½•æ ·å¼å®åŒ…
+\usepackage{multirow}       % ä½¿ç”¨å¤šè¡Œå®åŒ…
+\usepackage{multicol}       % ä½¿ç”¨å¤šæ å®åŒ…
+\usepackage{chngpage}       % é¡µé¢è®¾ç½®å®åŒ…
+\usepackage{array}          % æ•°å­¦æ•°ç»„å®åŒ…ï¼Œç¼–è¾‘è¡¨æ ¼æ—¶ä¹Ÿä¼šç”¨åˆ°
+\usepackage{mathdots}       % æ•°å­¦ç‚¹ç¬¦å·å®åŒ…
+\usepackage{amssymb}        % AMSæ•°å­¦ç¬¦å·å®åŒ…
+\usepackage{amsmath,bm}     % å¤šè¡Œå…¬å¼ç¯å¢ƒ
+\usepackage{amsthm}         % å®šç†ç¯å¢ƒ
+\usepackage{graphicx}       % æ’å›¾å®åŒ…
+\usepackage{listings}       % ç¨‹åºä»£ç åˆ—è¡¨å®åŒ…ï¼Œå¦‚MATLABã€FORTRANã€Cè¯­è¨€ç­‰
+\usepackage{framed}         % æ–‡å­—æ·»åŠ è¾¹æ¡†å®åŒ…ï¼Œåšä¸ºä»£ç çš„èƒŒæ™¯ä½¿ç”¨
+\usepackage{wallpaper}      % æ·»åŠ èƒŒæ™¯å›¾ç‰‡å’Œæ°´å°çš„å®åŒ…
+\usepackage{slashbox}       % ç»˜åˆ¶è¡¨æ ¼æ–œçº¿å®åŒ…
+\usepackage{xcolor}         % é¢œè‰²å¤„ç†ç›¸å…³çš„å®åŒ…
+\usepackage{color}          % é¢„å®šä¹‰é¢œè‰²å®åŒ…
+\usepackage{float}          % å›¾è¡¨ã€ç®—æ³•æµ®åŠ¨æ˜¾ç¤ºå®åŒ…
+\usepackage{titlesec}       % ç« èŠ‚æ ‡é¢˜å®šåˆ¶å®åŒ…
+\usepackage{titletoc}       % å®šåˆ¶ç›®å½•æ ·å¼å®åŒ…
+\usepackage[titles]{tocloft}% è‡ªå®šä¹‰æ ‡é¢˜ç›®å½•ã€å›¾å½¢ç›®å½•å’Œè¡¨æ ¼ç›®å½•çš„å¼æ ·
+\usepackage{Packages/bibspacing}     % è®¾ç½®å‚è€ƒæ–‡çŒ®é—´è·
+\usepackage{ifthen}         % å¯¼å…¥ifthenelse
 \usepackage[%
-paperwidth=21.0cm,          % Ò³Ãæ¿í¶È 21.59cm\setlength{\footskip}{25pt}
-paperheight=29.7cm,         % Ò³Ãæ¸ß¶È 27.94cm
-footskip=22pt,              % Ò³ÂëÓëÕıÎÄµÄ¼ä¾à
-headsep=20pt,               % Ò³Ã¼ÓëÕıÎÄµÄ¼ä¾à
-left=2.5cm,                 % ×ó±ß¾à
-right=2.5cm,                % ÓÒ±ß¾à
-top=2.5cm,                  % ÉÏ±ß¾à
-bottom=2.5cm                % ÏÂ±ß¾à
-]{geometry}                 % °æÃæÑùÊ½ÉèÖÃµÄ»ù±¾ºê°ü
-\usepackage{setspace}        % ĞĞ¼ä¾à
-\usepackage{booktabs}        % ÈıÏß±í¸ñ
+paperwidth=21.0cm,          % é¡µé¢å®½åº¦ 21.59cm\setlength{\footskip}{25pt}
+paperheight=29.7cm,         % é¡µé¢é«˜åº¦ 27.94cm
+footskip=22pt,              % é¡µç ä¸æ­£æ–‡çš„é—´è·
+headsep=20pt,               % é¡µçœ‰ä¸æ­£æ–‡çš„é—´è·
+left=2.5cm,                 % å·¦è¾¹è·
+right=2.5cm,                % å³è¾¹è·
+top=2.5cm,                  % ä¸Šè¾¹è·
+bottom=2.5cm                % ä¸‹è¾¹è·
+]{geometry}                 % ç‰ˆé¢æ ·å¼è®¾ç½®çš„åŸºæœ¬å®åŒ…
+\usepackage{setspace}        % è¡Œé—´è·
+\usepackage{booktabs}        % ä¸‰çº¿è¡¨æ ¼
 %\usepackage[backend=biber,bibstyle=Packages/gbt-7714-2015.dtx]{biblatex}
 %\usepackage[backend=biber,bibstyle=Packages/gb7714_2015]{biblatex}
 %\usepackage[backend=biber,texlive2015,bibstyle=Packages/gb7714_2015,%nature,%
 %citestyle=Packages/gb7714_2015%,backref=true%
 %]{biblatex}
-%\input{Packages/gbt7714.sty}     % ÉèÖÃ²Î¿¼ÎÄÏ×¼ä¾à
+%\input{Packages/gbt7714.sty}     % è®¾ç½®å‚è€ƒæ–‡çŒ®é—´è·
 %===============================================
-% ÊéÇ©ÉèÖÃºê°ü
+% ä¹¦ç­¾è®¾ç½®å®åŒ…
 % \usepackage[pdftex,CJKbookmarks=true,bookmarks=true,pdfstartview=FitH,
 % colorlinks=true,linkcolor=black,citecolor=black,unicode]{hyperref}
 %===============================================
 %\usepackage{CJKutf8}
-\usepackage[pdftex,bookmarks=true,pdfstartview=FitH,
+\usepackage[bookmarks=true,pdfstartview=FitH,
 colorlinks=true,linkcolor=black,citecolor=black,unicode]{hyperref}
 %\hypersetup{unicode}
 \usepackage[linesnumbered,boxed,commentsnumbered]{algorithm2e}
-%\usepackage[linesnumbered,boxed,commentsnumbered]{algorithm2e}      % Ëã·¨°ü£¬×¢ÒâÉèÖÃËùĞè¿ÉÑ¡Ïî
+%\usepackage[linesnumbered,boxed,commentsnumbered]{algorithm2e}      % ç®—æ³•åŒ…ï¼Œæ³¨æ„è®¾ç½®æ‰€éœ€å¯é€‰é¡¹
 %\usepackage{algorithm,algorithmic}
-\usepackage{cite}           % ÎÄÏ×ÒıÓÃºê°ü£¬ÒıÓÃÊ±±àºÅÑ¹Ëõ£¬Èç[5,6,7,8] --> [5-8]£¬×¢ÊÍ¸Ãºê°ü»Ö¸´Ä¬ÈÏ
-\usepackage{caption}         % Í¼±í±êÌâ
+\usepackage{cite}           % æ–‡çŒ®å¼•ç”¨å®åŒ…ï¼Œå¼•ç”¨æ—¶ç¼–å·å‹ç¼©ï¼Œå¦‚[5,6,7,8] --> [5-8]ï¼Œæ³¨é‡Šè¯¥å®åŒ…æ¢å¤é»˜è®¤
+\usepackage{caption}         % å›¾è¡¨æ ‡é¢˜
 %\usepackage[hyperref=true,backend=biber,sorting=none,backref=true]{biblatex}
 %\usepackage[sort&compress,longnamesfirst]{natbib}
 %\usepackage{algorithm}

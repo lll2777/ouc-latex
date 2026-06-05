@@ -12,6 +12,14 @@
 *.toc
 *.toe
 *.xdv
+*.pdf
+*.zip
+**/output/
+
+# Thesis drafts and formatted thesis workspaces
+# Keep these local only; do not upload student thesis content.
+drafts/
+projects/
 
 # Local verification previews
 preview_page_*.png

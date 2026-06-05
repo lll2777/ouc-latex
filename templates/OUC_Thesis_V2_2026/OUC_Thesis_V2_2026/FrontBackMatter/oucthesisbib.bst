@@ -946,10 +946,10 @@ FUNCTION {format.organization.address}
 { organization "organization" bibinfo.check format.org.or.pub
 }
 
-% »ñÈ¡ÎÄÏ×ÀàĞÍ±êÊ¶·û
+% è·å–æ–‡çŒ®ç±»å‹æ ‡è¯†ç¬¦
 FUNCTION {get.type.identifier}
 { type empty$
-    % ¸ù¾İentryÀàĞÍ×Ô¶¯ÅĞ¶Ï
+    % æ ¹æ®entryç±»å‹è‡ªåŠ¨åˆ¤æ–­
     { type$ "article" =
       type$ "journal" = or
       type$ "periodical" = or
@@ -970,7 +970,7 @@ FUNCTION {get.type.identifier}
                         { type$ "manual" =
                           type$ "misc" = or
                             { "[Z]" }
-                            { "" } % Ä¬ÈÏ
+                            { "" } % é»˜è®¤
                             if$
                         }if$
                     } if$
@@ -978,7 +978,7 @@ FUNCTION {get.type.identifier}
             } if$
         } if$
     }
-    % Ê¹ÓÃÓÃ»§Ö¸¶¨µÄtype×Ö¶Î
+    % ä½¿ç”¨ç”¨æˆ·æŒ‡å®šçš„typeå­—æ®µ
     { type "article" =
       type "journal" = or
       type "periodical" = or
@@ -1006,7 +1006,7 @@ FUNCTION {get.type.identifier}
                           type "unpublished" = or
                           type "Z" = or
                             { "[Z]" }
-                            { "" } % Ä¬ÈÏ
+                            { "" } % é»˜è®¤
                           if$
                         }
                       if$
@@ -1026,17 +1026,17 @@ FUNCTION {format.title.with.type}
 { title empty$
     { "" }
     {
-      title "t" change.case$  % ´¦Àí±êÌâ
-      get.type.identifier  % »ñÈ¡±êÊ¶·û
-      duplicate$ "" =      % ¼ì²é±êÊ¶·ûÊÇ·ñÎª¿Õ
-        { pop$ }           % Èç¹ûÎª¿Õ£¬µ¯³ö±êÊ¶·û£¬Ö»±£Áô±êÌâ
-        { * }              % Èç¹û²»Îª¿Õ£¬½«±êÌâºÍ±êÊ¶·ûÁ¬½Ó
+      title "t" change.case$  % å¤„ç†æ ‡é¢˜
+      get.type.identifier  % è·å–æ ‡è¯†ç¬¦
+      duplicate$ "" =      % æ£€æŸ¥æ ‡è¯†ç¬¦æ˜¯å¦ä¸ºç©º
+        { pop$ }           % å¦‚æœä¸ºç©ºï¼Œå¼¹å‡ºæ ‡è¯†ç¬¦ï¼Œåªä¿ç•™æ ‡é¢˜
+        { * }              % å¦‚æœä¸ä¸ºç©ºï¼Œå°†æ ‡é¢˜å’Œæ ‡è¯†ç¬¦è¿æ¥
       if$
     }
   if$
 }
 
-% ÒÆ³ı×Ö·û´®Ä©Î²µÄ±êµã·ûºÅ
+% ç§»é™¤å­—ç¬¦ä¸²æœ«å°¾çš„æ ‡ç‚¹ç¬¦å·
 FUNCTION {strip.trailing.punctuation}
 { 's :=
   s #-1 #1 substring$ 't :=
@@ -1044,12 +1044,12 @@ FUNCTION {strip.trailing.punctuation}
   t "," = or
   t ";" = or
   t ":" = or
-  t "¡£" = or  % ÖĞÎÄ¾äºÅ
-  t "£¬" = or  % ÖĞÎÄ¶ººÅ
-  t "£»" = or  % ÖĞÎÄ·ÖºÅ
-  t "£º" = or  % ÖĞÎÄÃ°ºÅ
-    { s #1 s text.length$ #1 - substring$ }  % ÒÆ³ı×îºóÒ»¸ö×Ö·û
-    { s }  % Ã»ÓĞ±êµã£¬±£³ÖÔ­Ñù
+  t "ã€‚" = or  % ä¸­æ–‡å¥å·
+  t "ï¼Œ" = or  % ä¸­æ–‡é€—å·
+  t "ï¼›" = or  % ä¸­æ–‡åˆ†å·
+  t "ï¼š" = or  % ä¸­æ–‡å†’å·
+    { s #1 s text.length$ #1 - substring$ }  % ç§»é™¤æœ€åä¸€ä¸ªå­—ç¬¦
+    { s }  % æ²¡æœ‰æ ‡ç‚¹ï¼Œä¿æŒåŸæ ·
   if$
 }
 
@@ -1057,11 +1057,11 @@ FUNCTION {format.btitle.with.type}
 { title empty$
     { "" }
     {
-      title "t" change.case$  % ´¦Àí±êÌâ
-      get.type.identifier  % »ñÈ¡±êÊ¶·û
-      duplicate$ "" =      % ¼ì²é±êÊ¶·ûÊÇ·ñÎª¿Õ
-        { pop$ }           % Èç¹ûÎª¿Õ£¬µ¯³ö±êÊ¶·û£¬Ö»±£Áô±êÌâ
-        { * }              % Èç¹û²»Îª¿Õ£¬½«±êÌâºÍ±êÊ¶·ûÁ¬½Ó
+      title "t" change.case$  % å¤„ç†æ ‡é¢˜
+      get.type.identifier  % è·å–æ ‡è¯†ç¬¦
+      duplicate$ "" =      % æ£€æŸ¥æ ‡è¯†ç¬¦æ˜¯å¦ä¸ºç©º
+        { pop$ }           % å¦‚æœä¸ºç©ºï¼Œå¼¹å‡ºæ ‡è¯†ç¬¦ï¼Œåªä¿ç•™æ ‡é¢˜
+        { * }              % å¦‚æœä¸ä¸ºç©ºï¼Œå°†æ ‡é¢˜å’Œæ ‡è¯†ç¬¦è¿æ¥
       if$
     }
   if$
