@@ -16,6 +16,8 @@ Typical files in this repository layout:
 
 Use `rg --files` first. Avoid editing the original template until the user asks; use a working copy such as `projects/sample1`.
 
+Template priority is the default rule. Unless there is a clear special circumstance, a direct user request, a school-writing-spec conflict, or a compilation/compatibility problem, follow the original OUC thesis template's layout, commands, and structure first.
+
 When publishing the reusable repository, keep thesis work local. Do not stage `drafts/`, `projects/`, generated PDFs/ZIPs, extracted media, student names, student IDs, thesis titles, or long draft excerpts.
 
 ## Toolchain

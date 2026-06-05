@@ -44,6 +44,7 @@ xelatex -interaction=nonstopmode -halt-on-error -output-directory=output OUC_The
 
 ## Template Notes
 
+- 默认以原始 OUC 论文模板为最高优先级。没有特殊情况、用户明确要求、学校规范冲突或编译兼容性问题时，排版应优先遵循原始模板的版式、命令和结构。
 - 模板使用 `\section` 作为章，`\subsection` 作为节，`\subsubsection` 作为小节。
 - 图表标题使用模板命令 `\captions{...}`。
 - 附录条目使用 `\appendixsection{...}`。

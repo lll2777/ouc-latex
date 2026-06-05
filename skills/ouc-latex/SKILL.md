@@ -7,7 +7,7 @@ description: Use when formatting, repairing, or compiling Ocean University of Ch
 
 ## Overview
 
-Use this skill to turn an unformatted Chinese master thesis draft into an OUC-template LaTeX project and compiled PDF. Prioritize a working UTF-8 XeLaTeX copy, preserve the original template unless the user explicitly asks to modify it, and verify the PDF rather than trusting compilation alone.
+Use this skill to turn an unformatted Chinese master thesis draft into an OUC-template LaTeX project and compiled PDF. The original OUC thesis template has the highest formatting priority by default: unless there is a clear special circumstance, a direct user request, a school-writing-spec conflict, or a compilation/compatibility problem, follow the original template's layout, commands, and structure first. Prioritize a working UTF-8 XeLaTeX copy, preserve the original template unless the user explicitly asks to modify it, and verify the PDF rather than trusting compilation alone.
 
 ## Core Workflow
 
@@ -40,6 +40,7 @@ pandoc -f docx -t markdown --wrap=none --extract-media='drafts/sample1/media_sou
 
 ## Formatting Rules
 
+- Treat the original OUC thesis template as the highest-priority formatting authority when there is no conflict.
 - Preserve the OUC template's global font size, line spacing, and character spacing unless the user explicitly asks for a change or the school specification requires it.
 - Formula lead-in text usually ends with a colon, for example `如下：`.
 - If a displayed formula completes the sentence, put a period at the end of the formula.

@@ -42,6 +42,7 @@ Run XeLaTeX at least twice after structural changes so the table of contents, fi
 
 ## Template Notes
 
+- Template priority is the default rule: unless there is a clear special circumstance, a direct user request, a school-writing-spec conflict, or a compilation/compatibility problem, follow the original OUC thesis template's layout and commands first.
 - The template uses `\section` for thesis chapters.
 - Use `\subsection` for sections and `\subsubsection` for subsections.
 - Use `\captions{...}` for figure and table captions.
@@ -51,6 +52,7 @@ Run XeLaTeX at least twice after structural changes so the table of contents, fi
 
 ## Formatting Rules Remembered
 
+- Treat the original thesis template as the highest-priority formatting authority when there is no conflict.
 - Do not change the template's global font size, line spacing, or character spacing unless the user explicitly asks and the school specification requires it.
 - Formula lead-in text should usually end with a colon, for example `如下：`.
 - If a displayed formula completes the sentence, put a period at the end of the formula.
