@@ -1,0 +1,41 @@
+%\documentclass[pdf,oneside]{oucthesis}
+\documentclass[unicode,10pt,a4paper,hyperref]{ctexart}
+\input{Packages/Packages_Default}
+\input{Packages/Packages_Custom}
+
+\newcommand{\dedicatedto}{我的导师}
+\newcommand{\titlename}{
+    基于多源行为数据的城市共享单车需求预测与不确定性评估
+}
+\newcommand{\titlenameEN}{
+    Demand Forecasting and Uncertainty Assessment for Urban Bike-Sharing Based on Multi-source Behavioral Data
+}
+\newcommand{\authorname}{张某某}
+
+\input{Settings/Settings_Default}
+\input{Settings/Settings_Custom}
+
+\graphicspath{  {Graphics/}
+                {Graphics/ch1/}
+                {Graphics/ch2/}
+                {docx_media/media/}
+             }
+
+\begin{document}
+\input{FrontBackMatter/Coverpage}
+\input{FrontBackMatter/Abstract}
+\input{FrontBackMatter/Content}
+\input{Chapters/Chapters1}
+\input{Chapters/Chapters2}
+\input{Chapters/Chapters3}
+\input{Chapters/Chapters4}
+\input{Chapters/Chapters5}
+\input{Chapters/Chapters6}
+\input{Chapters/Chapters7}
+\input{Chapters/Chapters8}
+\input{FrontBackMatter/Reference}
+\input{FrontBackMatter/Appendix}
+\input{FrontBackMatter/Research}
+\input{FrontBackMatter/Acknowledgement}
+\input{FrontBackMatter/Vita}
+\end{document}

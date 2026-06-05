@@ -1,0 +1,53 @@
+%*******************************************************
+% 第4章
+%*******************************************************
+\kongbaiye
+
+~
+\vskip-36pt
+~
+\section[模型设定与统计方法]{模型设定与统计方法}
+\esection{Chapter 4}
+\label{ch4}
+\zhengwenset
+
+
+基准模型采用泊松回归。设第 t 日订单量为 Y\_t，协变量向量为 X\_t，条件均值为 lambda\_t。模型假设 Y\_t 在给定 X\_t 后服从泊松分布，并通过对数连接函数刻画协变量影响。该模型的优点是参数可解释为相对变化率，缺点是对过度离散较敏感\upcite{2}。
+
+\begin{equation}
+Y_t\mid X_t \sim \operatorname{Poisson}(\lambda_t),\qquad
+\log(\lambda_t)=\beta_0+\beta_1\operatorname{Temp}_t+\beta_2\operatorname{Rain}_t+\beta_3\operatorname{Weekend}_t+\beta_4\operatorname{LagY}_t+\varepsilon_t .
+\end{equation}
+当样本方差明显大于均值时，本文使用负二项回归进行修正。负二项模型可视为泊松均值服从 Gamma 随机扰动的混合模型，其条件方差大于条件均值。离散参数越大，模型越接近泊松模型；离散参数越小，过度离散越明显。
+
+\begin{equation}
+\operatorname{E}(Y_t\mid X_t)=\mu_t,\qquad
+\operatorname{Var}(Y_t\mid X_t)=\mu_t+\alpha\mu_t^2,\qquad
+\log(\mu_t)=X_t'\beta .
+\end{equation}
+为了处理变量选择问题，本文进一步引入 LASSO 惩罚。其目标函数是在负对数似然基础上加入系数绝对值和，惩罚强度由交叉验证选择。若某些变量的系数被压缩为零，则说明在当前数据与损失函数下，这些变量对预测的边际贡献较弱。
+
+\begin{equation}
+\widehat{\beta}=\arg\min_{\beta}\left\{-\ell(\beta;y,X)+\lambda\sum_{j=1}^{p}|\beta_j|\right\} .
+\end{equation}
+机器学习模型方面，随机森林通过对样本和变量进行重复抽样构造多棵回归树，并对预测结果取平均。梯度提升树则通过逐步拟合残差或负梯度来提高预测精度。二者都能表示非线性关系，但需要调节树深、学习率、叶节点样本数和子采样比例等超参数\upcite{4}。
+
+\begin{equation}
+f_M(x)=\sum_{m=1}^{M}\nu h_m(x),\qquad
+h_m=\arg\min_h\sum_{i=1}^{n}L\left(y_i,f_{m-1}(x_i)+h(x_i)\right) .
+\end{equation}
+预测性能采用 MAE、RMSE、MAPE 和区间覆盖率进行评价。MAE 对极端误差相对稳健，RMSE 对大误差更敏感，MAPE 便于用百分比解释，但当真实值接近零时可能不稳定。本文由于订单量不接近零，仍保留 MAPE 作为辅助指标。
+
+\begin{equation}
+\operatorname{MAE}=\frac{1}{n}\sum_{i=1}^{n}|y_i-\widehat{y}_i|,\qquad
+\operatorname{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\widehat{y}_i)^2} .
+\end{equation}
+为刻画不确定性，本文使用分位数回归估计条件分布的下分位和上分位。给定分位数 tau，模型通过检查损失函数最小化得到第 tau 条件分位。若同时估计 tau=0.1 和 tau=0.9，即可形成一个近似的百分之八十预测区间\upcite{5}。
+
+\begin{equation}
+Q_{\tau}(Y\mid X=x)=x'\beta_{\tau},\qquad
+\min_{\beta}\sum_i \rho_{\tau}(y_i-x_i'\beta),\qquad
+\rho_{\tau}(u)=u\left(\tau-I(u<0)\right) .
+\end{equation}
+
+\kongbaiye

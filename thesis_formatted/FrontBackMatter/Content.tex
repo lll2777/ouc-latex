@@ -1,0 +1,81 @@
+%%*******************************************************
+%% 目 录
+%%*******************************************************
+%\pdfbookmark[1]{目录}{contents}
+%\pagestyle{fancy}
+%\mkheadfoot
+%\label{contents}
+%\tableofcontents
+%
+%%\clearpage
+%%\label{figures}
+%%\listoffigures
+%%
+%\kongbaiye
+%%\label{tables}
+%%\listoftables
+
+%=========================================================================================================================================
+% 中 文 目 录
+%=========================================================================================================================================
+
+
+\pagestyle{fancy}   %激活宏包
+\renewcommand{\headrulewidth}{0pt}  %清除页眉横线
+\pagestyle{plain}  % 去掉页眉
+%\thispagestyle{empty}
+%\mkheadfoot
+\pdfbookmark[1]{目录}{contents}
+\label{contents}
+\tableofcontents
+
+
+\kongbaiye
+%=========================================================================================================================================
+% 英 文 目 录
+%=========================================================================================================================================
+
+
+%\pagestyle{fancy}   %激活宏包
+%\renewcommand{\headrulewidth}{0pt}  %清除页眉横线
+\pagestyle{plain}  % 去掉页眉
+%\thispagestyle{empty}
+\pdfbookmark[1]{Contents}{contents}
+\tableofengcontents
+
+\kongbaiye
+%\pdfbookmark[1]{图表清单}{contents}
+%{%
+%\let\oldnumberline\numberline%
+%\renewcommand{\numberline}{\muluzhangset\figurename~\oldnumberline}%
+%\listoffigures%
+%}
+%\label{figures}
+\listoffigures
+\vskip-60pt % 请不用改动此处，这里将图表按照word模板连接并空出一行
+~
+%\label{tables}
+\listoftables
+
+\kongbaiye
+
+~\vspace{+3pt}
+
+\zhushibiaoname
+%\pdfbookmark[1]{注释表}{contents}
+
+\begin{center}
+\begin{tabular}{m{2.5cm}<{\centering}   m{6.5cm}<{\centering}  m{6cm}<{\centering}}
+  \toprule
+  {\hei \sihao 英文缩写} & {\hei \sihao 英文全称} & {\hei \sihao 中文全称} \\ \midrule
+  MAE & Mean Absolute Error & 平均绝对误差 \\
+  RMSE & Root Mean Squared Error & 均方根误差 \\
+  MAPE & Mean Absolute Percentage Error & 平均绝对百分比误差 \\
+  LASSO & Least Absolute Shrinkage and Selection Operator & 最小绝对收缩与选择算子 \\
+  GLM & Generalized Linear Model & 广义线性模型 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\kongbaiye
+

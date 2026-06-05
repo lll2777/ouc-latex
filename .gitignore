@@ -1,0 +1,26 @@
+# LaTeX build byproducts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.toe
+*.xdv
+
+# Local verification previews
+preview_page_*.png
+thesis_formatted/preview_page_*.png
+
+# Office temporary lock files
+~$*.docx
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
