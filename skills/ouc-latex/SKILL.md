@@ -1,0 +1,43 @@
+---
+name: ouc-latex
+description: Use when formatting, repairing, or compiling Ocean University of China (OUC) master thesis LaTeX templates, especially when converting unformatted DOCX/PDF drafts into properly typeset Chinese thesis PDFs with XeLaTeX.
+---
+
+# OUC LaTeX
+
+## Overview
+
+Use this skill to turn an unformatted Chinese master thesis draft into an OUC-template LaTeX project and compiled PDF. Prioritize a working UTF-8 XeLaTeX copy, preserve the original template unless the user explicitly asks to modify it, and verify the PDF rather than trusting compilation alone.
+
+## Core Workflow
+
+1. Inventory the workspace with `rg --files`; identify the original template, the unformatted draft, images, and any existing formatted work copy.
+2. Check the toolchain: `xelatex`, `latexmk`, `pdflatex`, `bibtex`, and `pandoc`. If TeX is missing and the user wants D-drive installs, install MiKTeX/TeX tools on `D:\`.
+3. Extract DOCX content and media with Pandoc when needed. In the organized repository layout, keep source drafts under `drafts/<sample>/`:
+
+```powershell
+pandoc -f docx -t markdown --wrap=none --extract-media='drafts/sample1/media_source' -o drafts/sample1/extracted.md drafts/sample1/source.docx
+```
+
+4. Create a working copy of the template for formatting, for example `projects/sample1`. Convert text sources in the working copy from GBK/ANSI to UTF-8 when the template is old or Chinese text compiles as invalid characters.
+5. Prefer XeLaTeX for Chinese thesis output. Remove pdfTeX-only assumptions in the working copy, especially old `ccmap/cmap` usage and `hyperref[pdftex]`.
+6. Map thesis structure into template files: cover metadata, abstract, contents, `Chapters/Chapters*.tex`, references, appendix, research results, acknowledgements, and vita.
+7. Use template conventions:
+   - `\section` = thesis chapter.
+   - `\subsection` = section.
+   - `\subsubsection` = subsection.
+   - `\captions{...}` for figures/tables.
+   - `\upcite{...}` for superscript references.
+   - `\appendixsection{...}` for appendix entries.
+8. Compile at least twice with XeLaTeX, then verify page count, key text, images, references, and lack of fatal log errors.
+
+## Required Checks
+
+- Confirm the thesis is marked as a master thesis, not a doctoral thesis, in title pages, headers, and research-result headings.
+- If the user wants continuous electronic reading, redefine `\kongbaiye` as plain `\clearpage`; the original template often inserts blank pages for double-sided printing.
+- Ensure every `\upcite{key}` has a matching `\bibitem{key}` or `.bib` entry, and every reference intended for use is cited.
+- Inspect the PDF with PyMuPDF or a similar tool when available: page count, key extracted text, blank pages, and image object count.
+
+## Detailed Reference
+
+Read `references/ouc-thesis-workflow.md` when doing implementation, debugging LaTeX failures, converting legacy encodings, or needing exact PowerShell/Python snippets.

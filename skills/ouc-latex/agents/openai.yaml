@@ -1,0 +1,4 @@
+interface:
+  display_name: "OUC LaTeX"
+  short_description: "Format OUC master theses with LaTeX"
+  default_prompt: "Use $ouc-latex to format this OUC master thesis draft with the provided LaTeX template."

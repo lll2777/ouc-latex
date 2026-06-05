@@ -15,7 +15,7 @@
 
 # Local verification previews
 preview_page_*.png
-thesis_formatted/preview_page_*.png
+projects/*/preview_page_*.png
 
 # Office temporary lock files
 ~$*.docx
