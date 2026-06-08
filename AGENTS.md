@@ -12,7 +12,6 @@ The GitHub repository should contain reusable template, tooling, workflow notes,
 - Local source drafts: `drafts/<sample>` (ignored by git)
 - Local formatted thesis workspaces: `projects/<sample>` (ignored by git)
 - Project skill copy: `skills/ouc-latex`
-- Personal installed skill: `C:\Users\l\.codex\skills\ouc-latex`
 
 ## Toolchain
 
@@ -49,6 +48,7 @@ Run XeLaTeX at least twice after structural changes so the table of contents, fi
 - Figures and tables are numbered by chapter, for example `5-1`.
 - Appendix sections use `\appendixsection{...}`.
 - `\kongbaiye` has been changed to plain `\clearpage` in the template so output is optimized for continuous electronic/single-sided reading instead of double-sided odd-page chapter starts.
+- If a table is squeezed, misaligned, or still looks like Markdown, rebuild it from the source DOCX table cells or table data with explicit column widths; do not trust extracted markdown tables as the final layout.
 
 ## Formatting Rules Remembered
 
@@ -74,4 +74,5 @@ In the template and working copies:
 
 - The original template compiles successfully with XeLaTeX after the compatibility updates.
 - The original template's formula example now explicitly documents the punctuation rule for formulas that continue into following explanatory text.
+- Table repair is a recurring risk: source DOCX tables must be checked directly when columns collapse, headers crowd together, or labels wrap awkwardly.
 - Some non-fatal LaTeX warnings remain, mostly from the template's example content and font substitutions.

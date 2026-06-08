@@ -1,4 +1,4 @@
 interface:
   display_name: "OUC LaTeX"
-  short_description: "Format OUC master theses with LaTeX"
-  default_prompt: "Use $ouc-latex to format this OUC master thesis draft with the provided LaTeX template."
+  short_description: "Repair OUC thesis LaTeX to match the original template"
+  default_prompt: "Use $ouc-latex to repair this OUC thesis draft so it matches the original template, with special care for table layout, captions, references, and XeLaTeX output."

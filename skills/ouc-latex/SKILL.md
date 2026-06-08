@@ -7,7 +7,7 @@ description: Use when formatting, repairing, or compiling Ocean University of Ch
 
 ## Overview
 
-Use this skill to turn an unformatted Chinese master thesis draft into an OUC-template LaTeX project and compiled PDF. The original OUC thesis template has the highest formatting priority by default: unless there is a clear special circumstance, a direct user request, a school-writing-spec conflict, or a compilation/compatibility problem, follow the original template's layout, commands, and structure first. Prioritize a working UTF-8 XeLaTeX copy, preserve the original template unless the user explicitly asks to modify it, and verify the PDF rather than trusting compilation alone.
+Use this skill to turn an unformatted Chinese master thesis draft into an OUC-template LaTeX project and compiled PDF. The original OUC thesis template has the highest formatting priority by default: unless there is a clear special circumstance, a direct user request, a school-writing-spec conflict, or a compilation/compatibility problem, follow the original template's layout, commands, and structure first. The job is to make the draft read like the original template, not to invent a new layout. Prioritize a working UTF-8 XeLaTeX copy, preserve the original template unless the user explicitly asks to modify it, and verify the PDF rather than trusting compilation alone.
 
 ## Core Workflow
 
@@ -29,6 +29,7 @@ pandoc -f docx -t markdown --wrap=none --extract-media='drafts/sample1/media_sou
    - `\captions{...}` for figures/tables.
    - `\upcite{...}` for superscript references.
    - `\appendixsection{...}` for appendix entries.
+   - If a table looks squeezed, malformed, or still resembles Markdown, rebuild it from the source DOCX table or table data in LaTeX; do not trust Pandoc's loose table text as the final layout.
 8. Compile at least twice with XeLaTeX, then verify page count, key text, images, references, and lack of fatal log errors.
 
 ## Required Checks
@@ -36,6 +37,7 @@ pandoc -f docx -t markdown --wrap=none --extract-media='drafts/sample1/media_sou
 - Confirm the thesis is marked as a master thesis, not a doctoral thesis, in title pages, headers, and research-result headings.
 - If the user wants continuous electronic reading, redefine `\kongbaiye` as plain `\clearpage`; the original template often inserts blank pages for double-sided printing.
 - Ensure every `\upcite{key}` has a matching `\bibitem{key}` or `.bib` entry, and every reference intended for use is cited.
+- Verify table headers remain readable, cells do not collapse, captions stay above tables, and table labels follow the template's chapter-based numbering.
 - Inspect the PDF with PyMuPDF or a similar tool when available: page count, key extracted text, blank pages, and image object count.
 
 ## Formatting Rules

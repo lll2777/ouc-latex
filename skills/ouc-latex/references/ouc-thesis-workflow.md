@@ -53,7 +53,7 @@ Extract text and images:
 pandoc -f docx -t markdown --wrap=none --extract-media='drafts/sample1/media_source' -o drafts/sample1/extracted.md drafts/sample1/source.docx
 ```
 
-Pandoc tables from loosely formatted Word drafts may be malformed. Prefer rebuilding important tables manually in LaTeX with `booktabs`.
+Pandoc tables from loosely formatted Word drafts may be malformed. If a generated table looks squeezed, misaligned, or still resembles Markdown, rebuild it from the source DOCX table cells or table data in LaTeX with `booktabs`, `tabularx`, or `longtable`; do not trust the loose markdown table as the final layout.
 
 ## Legacy Encoding Conversion
 
@@ -209,3 +209,4 @@ pix.save(f'preview_page_{page_no}.png')
 - Many blank pages: `\kongbaiye` is using `\cleardoublepage`; change to `\clearpage` for continuous reading.
 - Header says 博士: search settings and front/back matter for doctoral wording and replace with 硕士.
 - References list exists but no citations: add `\upcite{...}` in body and recompile twice.
+- Table headers crowd together or columns collapse: inspect the source DOCX table, not the extracted markdown, then rebuild the table with explicit column widths and verify the PDF page visually.
